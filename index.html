@@ -4,212 +4,272 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Despedida — Cabo Frio</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Despedida Fefe & Pablo — Cabo Frio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#101318;
-    --card:#181d24;
-    --card2:#1f252e;
-    --border:#2a323d;
-    --text:#e8ecf1;
-    --muted:#8b96a5;
-    --accent:#ffb020;
-    --accent-dark:#c9880e;
-    --green:#3ecf6e;
-    --red:#ff5c5c;
-    --blue:#5aa9ff;
+    --sand:#FBF1DC;
+    --card:#FFFFFF;
+    --card2:#FFF8EA;
+    --border:#EDDDBE;
+    --ink:#243642;
+    --muted:#8A93A0;
+    --ocean:#0E93AE;
+    --ocean-deep:#0B7489;
+    --coral:#FF6357;
+    --coral-deep:#E04A3F;
+    --sun:#FFB020;
+    --palm:#27AE60;
+    --red:#E5484D;
+    --accent:var(--ocean);
+    --accent-deep:var(--ocean-deep);
+    --accent-soft:rgba(14,147,174,.12);
+  }
+  body.lado-fefe{
+    --accent:var(--coral);
+    --accent-deep:var(--coral-deep);
+    --accent-soft:rgba(255,99,87,.12);
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Nunito',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     min-height:100vh;
-    padding-bottom:90px;
+    padding-bottom:92px;
   }
   .wrap{max-width:680px;margin:0 auto;padding:16px}
 
   /* ===== Header ===== */
-  header{padding:22px 0 8px}
-  header .kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-  header h1{font-size:26px;font-weight:800;margin-top:4px;line-height:1.2;cursor:pointer}
-  header .sub{color:var(--muted);font-size:14px;margin-top:4px;cursor:pointer}
+  header{padding:20px 0 4px;text-align:center;position:relative}
+  header .kicker{
+    color:var(--accent-deep);font-size:11.5px;font-weight:800;
+    letter-spacing:2.5px;text-transform:uppercase;
+  }
+  header h1{
+    font-family:'Lilita One',cursive;font-weight:400;
+    font-size:34px;line-height:1.1;margin-top:6px;cursor:pointer;
+    color:var(--ink);
+  }
+  header h1 .amp{color:var(--sun)}
+  header .sub{color:var(--muted);font-size:14.5px;font-weight:700;margin-top:4px;cursor:pointer}
+  header .sub svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
 
-  /* ===== Countdown ===== */
-  .countdown{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:18px;
-    margin-top:16px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
+  /* ===== Seletor Fefe / Pablo ===== */
+  .switch{
+    display:flex;background:var(--card);border:1.5px solid var(--border);
+    border-radius:99px;padding:5px;margin-top:16px;gap:5px;
   }
-  .countdown .big{font-size:42px;font-weight:800;color:var(--accent);line-height:1}
-  .countdown .lbl{color:var(--muted);font-size:13px;margin-top:4px}
-  .countdown input[type=date]{
-    background:var(--card2);
-    border:1px solid var(--border);
-    color:var(--text);
-    border-radius:10px;
-    padding:10px 12px;
-    font-size:15px;
-    font-family:inherit;
-    color-scheme:dark;
+  .switch button{
+    flex:1;border:none;background:none;font-family:'Lilita One',cursive;
+    font-size:18px;letter-spacing:.5px;padding:11px 0;border-radius:99px;
+    color:var(--muted);cursor:pointer;transition:all .15s;
   }
+  .switch button.on-fefe{background:var(--coral);color:#fff}
+  .switch button.on-pablo{background:var(--ocean);color:#fff}
+  .lado-tag{
+    text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:8px;
+  }
+  .lado-tag b{color:var(--accent-deep)}
+
+  /* ===== Countdown hero ===== */
+  .hero{
+    position:relative;background:var(--accent);border-radius:20px;
+    padding:22px 20px 34px;margin-top:14px;color:#fff;overflow:hidden;
+    transition:background .2s;
+  }
+  .hero .sol{
+    position:absolute;top:-26px;right:-26px;width:96px;height:96px;
+    background:var(--sun);border-radius:50%;
+  }
+  .hero .conteudo{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hero .big{font-family:'Lilita One',cursive;font-size:52px;line-height:1}
+  .hero .lbl{font-size:13.5px;font-weight:700;opacity:.9;margin-top:4px}
+  .hero input[type=date]{
+    background:#fff;border:none;color:var(--ink);
+    border-radius:12px;padding:11px 12px;font-size:15px;
+    font-family:'Nunito',sans-serif;font-weight:700;color-scheme:light;
+  }
+  .hero .ondas{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px;display:block}
 
   /* ===== Stats ===== */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
-  .stat .v{font-size:22px;font-weight:800}
-  .stat .k{color:var(--muted);font-size:11.5px;margin-top:3px}
-  .stat.g .v{color:var(--green)}
-  .stat.a .v{color:var(--accent)}
-  .stat.b .v{color:var(--blue)}
+  .stat{
+    background:var(--card);border:1.5px solid var(--border);
+    border-radius:16px;padding:14px 8px;text-align:center;
+  }
+  .stat .v{font-family:'Lilita One',cursive;font-size:23px;line-height:1.1}
+  .stat .k{color:var(--muted);font-size:11.5px;font-weight:700;margin-top:4px}
+  .stat.g .v{color:var(--palm)}
+  .stat.a .v{color:var(--sun)}
+  .stat.b .v{color:var(--accent-deep)}
 
-  /* ===== Tabs ===== */
+  /* ===== Tabs (nav inferior) ===== */
   nav{
-    position:fixed;
-    bottom:0;left:0;right:0;
-    background:#14181f;
-    border-top:1px solid var(--border);
-    display:flex;
-    justify-content:space-around;
-    padding:8px 6px calc(10px + env(safe-area-inset-bottom));
-    z-index:50;
+    position:fixed;bottom:0;left:0;right:0;
+    background:#fff;border-top:1.5px solid var(--border);
+    display:flex;justify-content:space-around;
+    padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:50;
   }
   nav button{
     background:none;border:none;color:var(--muted);
-    font-size:12px;font-weight:600;font-family:inherit;
-    padding:8px 10px;border-radius:10px;cursor:pointer;
+    font-size:11.5px;font-weight:800;font-family:'Nunito',sans-serif;
+    padding:7px 10px;border-radius:12px;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;gap:3px;
   }
-  nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  nav button.on{color:var(--accent);background:rgba(255,176,32,.1)}
+  nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  nav button.on{color:var(--accent-deep);background:var(--accent-soft)}
 
   .tab{display:none}
   .tab.on{display:block}
 
-  /* ===== Cards / sections ===== */
-  h2{font-size:17px;font-weight:700;margin:22px 0 10px}
-  h2 small{color:var(--muted);font-weight:500;font-size:13px;margin-left:6px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  /* ===== Cards / seções ===== */
+  h2{
+    font-family:'Lilita One',cursive;font-weight:400;
+    font-size:19px;letter-spacing:.3px;margin:24px 0 10px;
+  }
+  h2 small{
+    font-family:'Nunito',sans-serif;color:var(--muted);
+    font-weight:700;font-size:12.5px;margin-left:6px;letter-spacing:0;
+  }
+  .card{
+    background:var(--card);border:1.5px solid var(--border);
+    border-radius:16px;overflow:hidden;
+    box-shadow:0 2px 0 rgba(120,90,30,.05);
+  }
   .row{
     display:flex;align-items:center;gap:10px;
-    padding:13px 14px;border-bottom:1px solid var(--border);
+    padding:13px 14px;border-bottom:1px solid #F4EAD5;
   }
   .row:last-child{border-bottom:none}
-  .row .txt{flex:1;min-width:0;font-size:15px;cursor:pointer}
-  .row .txt .d{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .row .txt{flex:1;min-width:0;font-size:15px;font-weight:600;cursor:pointer}
   .row.done .txt{color:var(--muted);text-decoration:line-through}
 
   .pill{
-    font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;
-    border:1px solid var(--border);color:var(--muted);cursor:pointer;
-    background:var(--card2);white-space:nowrap;font-family:inherit;
+    font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:99px;
+    border:1.5px solid var(--border);color:var(--muted);cursor:pointer;
+    background:var(--card2);white-space:nowrap;font-family:'Nunito',sans-serif;
   }
-  .pill.ok{background:rgba(62,207,110,.12);border-color:rgba(62,207,110,.4);color:var(--green)}
-  .pill.warn{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.4);color:var(--accent)}
-  .pill.no{background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.35);color:var(--red)}
+  .pill.ok{background:rgba(39,174,96,.12);border-color:rgba(39,174,96,.45);color:#1E8A4C}
+  .pill.warn{background:rgba(255,176,32,.14);border-color:rgba(255,176,32,.5);color:#B07607}
+  .pill.no{background:rgba(229,72,77,.1);border-color:rgba(229,72,77,.35);color:var(--red)}
+  .pill.accent{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
 
   .del{
-    background:none;border:none;color:var(--muted);font-size:20px;
-    cursor:pointer;padding:4px 8px;line-height:1;font-family:inherit;
+    background:none;border:none;color:#C9B99A;font-size:20px;
+    cursor:pointer;padding:4px 8px;line-height:1;font-family:'Nunito',sans-serif;
   }
   .del:active{color:var(--red)}
 
-  .money{font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer}
+  .money{font-weight:800;font-size:15px;white-space:nowrap;cursor:pointer;color:var(--accent-deep)}
 
-  /* ===== Add bar ===== */
+  /* ===== Barra de adicionar ===== */
   .addbar{display:flex;gap:8px;margin-top:10px}
   .addbar input{
-    flex:1;background:var(--card);border:1px solid var(--border);
-    color:var(--text);border-radius:12px;padding:12px 14px;
-    font-size:15px;font-family:inherit;min-width:0;
+    flex:1;background:var(--card);border:1.5px solid var(--border);
+    color:var(--ink);border-radius:14px;padding:12px 14px;
+    font-size:15px;font-family:'Nunito',sans-serif;font-weight:600;min-width:0;
   }
-  .addbar input::placeholder{color:var(--muted)}
+  .addbar input::placeholder{color:var(--muted);font-weight:600}
   .addbar button{
-    background:var(--accent);border:none;color:#1a1205;
-    font-weight:800;font-size:15px;border-radius:12px;
-    padding:0 18px;cursor:pointer;font-family:inherit;
+    background:var(--accent);border:none;color:#fff;
+    font-weight:800;font-size:17px;border-radius:14px;
+    padding:0 18px;cursor:pointer;font-family:'Nunito',sans-serif;
   }
-  .addbar button:active{background:var(--accent-dark)}
+  .addbar button:active{background:var(--accent-deep)}
 
   /* ===== Grana ===== */
   .total-bar{
     display:flex;justify-content:space-between;align-items:baseline;
-    padding:14px;background:var(--card2);border-top:1px solid var(--border);
+    padding:14px;background:var(--card2);border-top:1.5px solid var(--border);
+    font-weight:700;
   }
-  .total-bar b{font-size:18px}
+  .total-bar b{font-family:'Lilita One',cursive;font-weight:400;font-size:19px;color:var(--accent-deep)}
   .rateio{
-    background:var(--card);border:1px solid var(--accent);border-radius:14px;
-    padding:16px;margin-top:12px;text-align:center;
+    position:relative;background:var(--accent);border-radius:20px;
+    padding:20px 16px 30px;margin-top:12px;text-align:center;color:#fff;overflow:hidden;
   }
-  .rateio .v{font-size:30px;font-weight:800;color:var(--accent)}
-  .rateio .k{color:var(--muted);font-size:13px;margin-top:2px}
-  .progress{
-    height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:12px;
+  .rateio .v{font-family:'Lilita One',cursive;font-size:36px;line-height:1}
+  .rateio .k{font-size:13px;font-weight:700;opacity:.92;margin-top:4px}
+  .rateio .progress{
+    height:9px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;margin-top:14px;
   }
-  .progress i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
-  .prog-lbl{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:6px}
+  .rateio .progress i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
+  .rateio .prog-lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:.92;margin-top:7px}
+  .rateio .ondas{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:20px}
 
   /* ===== Roteiro ===== */
   .dia-head{
     display:flex;align-items:center;justify-content:space-between;
-    padding:13px 14px;background:var(--card2);
-    font-weight:700;font-size:15px;cursor:pointer;
+    padding:12px 14px;background:var(--accent-soft);
+    font-weight:800;font-size:15px;cursor:pointer;color:var(--accent-deep);
   }
   .dia-head .del{font-size:16px}
   .hora{
-    color:var(--accent);font-weight:700;font-size:13px;
+    color:var(--accent-deep);font-weight:800;font-size:13px;
     min-width:48px;cursor:pointer;
   }
 
   /* ===== Dicas ===== */
-  .dica{padding:13px 14px;border-bottom:1px solid var(--border)}
+  .dica{padding:13px 14px;border-bottom:1px solid #F4EAD5;display:flex;gap:11px}
   .dica:last-child{border-bottom:none}
+  .dica .ic{
+    flex:0 0 38px;height:38px;border-radius:12px;background:var(--card2);
+    border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;
+  }
+  .dica .ic svg{width:20px;height:20px;stroke:var(--accent-deep);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .dica b{font-size:14.5px}
-  .dica p{color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45}
+  .dica p{color:#6B7683;font-size:13.5px;margin-top:2px;line-height:1.45;font-weight:600}
 
   /* ===== Notas ===== */
   textarea{
-    width:100%;background:var(--card);border:1px solid var(--border);
-    color:var(--text);border-radius:14px;padding:14px;font-size:15px;
-    font-family:inherit;min-height:110px;resize:vertical;line-height:1.5;
+    width:100%;background:var(--card);border:1.5px solid var(--border);
+    color:var(--ink);border-radius:16px;padding:14px;font-size:15px;
+    font-family:'Nunito',sans-serif;font-weight:600;min-height:110px;resize:vertical;line-height:1.5;
   }
   textarea::placeholder{color:var(--muted)}
 
-  /* ===== Footer tools ===== */
+  /* ===== Ferramentas ===== */
   .tools{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
   .tools button{
-    background:var(--card);border:1px solid var(--border);color:var(--muted);
-    font-size:13px;font-weight:600;border-radius:10px;padding:10px 14px;
-    cursor:pointer;font-family:inherit;
+    background:var(--card);border:1.5px solid var(--border);color:#6B7683;
+    font-size:13px;font-weight:800;border-radius:12px;padding:10px 14px;
+    cursor:pointer;font-family:'Nunito',sans-serif;
   }
-  .empty{padding:20px 14px;color:var(--muted);font-size:14px;text-align:center}
-  .hint{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
+  .empty{padding:20px 14px;color:var(--muted);font-size:14px;font-weight:600;text-align:center}
+  .hint{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:8px;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div class="kicker">Despedida de solteiro</div>
-    <h1 id="hTitulo" onclick="editConfig('titulo')">Despedida do Pablo</h1>
-    <div class="sub" id="hLocal" onclick="editConfig('local')">Cabo Frio – RJ</div>
+    <div class="kicker">Despedida de solteiro • Cabo Frio</div>
+    <h1 id="hTitulo" onclick="editConfig('titulo')">Despedida Fefe <span class="amp">&</span> Pablo</h1>
+    <div class="sub" id="hLocal" onclick="editConfig('local')"></div>
   </header>
+
+  <div class="switch">
+    <button id="swFefe" onclick="setLado('fefe')">Fefe</button>
+    <button id="swPablo" onclick="setLado('pablo')">Pablo</button>
+  </div>
+  <div class="lado-tag">organizando a despedida de <b id="ladoNome">Pablo</b> — galera, grana, roteiro e lista são desse lado</div>
 
   <!-- ================= RESUMO ================= -->
   <section class="tab on" id="tab-resumo">
-    <div class="countdown">
-      <div>
-        <div class="big" id="cdDias">—</div>
-        <div class="lbl" id="cdLbl">defina a data →</div>
+    <div class="hero">
+      <div class="sol"></div>
+      <div class="conteudo">
+        <div>
+          <div class="big" id="cdDias">—</div>
+          <div class="lbl" id="cdLbl">defina a data →</div>
+        </div>
+        <input type="date" id="inpData" onchange="setData(this.value)">
       </div>
-      <input type="date" id="inpData" onchange="setData(this.value)">
+      <svg class="ondas" viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M0 16 Q25 4 50 16 T100 16 T150 16 T200 16 T250 16 T300 16 T350 16 T400 16 V26 H0 Z" fill="#FBF1DC"/></svg>
     </div>
 
     <div class="stats">
@@ -218,17 +278,35 @@
       <div class="stat b"><div class="v" id="stPorPessoa">R$ 0</div><div class="k">por pessoa</div></div>
     </div>
 
-    <h2>Notas gerais</h2>
-    <textarea id="notas" placeholder="Endereço da casa/pousada, link da reserva, código do portão, grupo do WhatsApp..." oninput="S.notas=this.value;save()"></textarea>
+    <h2>Notas <small id="lblNotas">do lado do Pablo</small></h2>
+    <textarea id="notas" placeholder="Endereço da casa/pousada, link da reserva, Pix da vaquinha, grupo do WhatsApp..." oninput="cur().notas=this.value;save()"></textarea>
 
     <h2>Dicas de Cabo Frio <small>pra montar o roteiro</small></h2>
     <div class="card">
-      <div class="dica"><b>Praia do Forte</b><p>A principal de Cabo Frio — areia branca, água clara. Vale chegar cedo no fim de semana pra pegar lugar bom. Quiosques com estrutura pra passar o dia.</p></div>
-      <div class="dica"><b>Passeio de lancha em Arraial do Cabo</b><p>A ~30 min de carro. O famoso "Caribe brasileiro": Praia do Farol, Gruta Azul, Prainhas do Pontal do Atalaia. Reservar com antecedência — sai mais barato fechando pro grupo todo e costuma lotar.</p></div>
-      <div class="dica"><b>Ilha do Japonês</b><p>Água rasa e calma, dá pra atravessar a pé na maré baixa ou de caiaque/sup. Ótimo pra um dia mais tranquilo (leia-se: dia seguinte da festa).</p></div>
-      <div class="dica"><b>Boulevard Canal</b><p>Orla do canal com bares e restaurantes — point da noite em Cabo Frio. Bom pra esquenta antes de balada.</p></div>
-      <div class="dica"><b>Rua dos Biquínis</b><p>Mais de 100 lojas de moda praia com preço de fábrica. Programa rápido se sobrar tempo (ou pra levar lembrança pra noiva e ganhar pontos).</p></div>
-      <div class="dica"><b>Churrasco na casa</b><p>Clássico de sexta à noite. Confirmar se a casa tem churrasqueira, e dividir: um fica da carne, outro das bebidas, outro do carvão/gelo.</p></div>
+      <div class="dica">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3.5"/><path d="M12 2v2M12 16v2M4 10H2M22 10h-2M6.3 4.3l1.4 1.4M17.7 4.3l-1.4 1.4"/><path d="M2 21c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></svg></div>
+        <div><b>Praia do Forte</b><p>A principal de Cabo Frio — areia branca, água clara. Vale chegar cedo no fim de semana pra pegar lugar bom. Quiosques com estrutura pra passar o dia.</p></div>
+      </div>
+      <div class="dica">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17h18l-2 4H5l-2-4Z"/><path d="M12 17V4M12 4c4 1 7 5 7 9M12 4c-4 1-7 5-7 9"/></svg></div>
+        <div><b>Passeio de lancha em Arraial do Cabo</b><p>A ~30 min de carro. O famoso "Caribe brasileiro": Praia do Farol, Gruta Azul, Prainhas do Pontal do Atalaia. Reservar com antecedência — sai mais barato fechando pro grupo todo e costuma lotar.</p></div>
+      </div>
+      <div class="dica">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-5 0-8-2.5-8-6 0-4 3.5-9 8-13 4.5 4 8 9 8 13 0 3.5-3 6-8 6Z"/><path d="M12 21v-8"/></svg></div>
+        <div><b>Ilha do Japonês</b><p>Água rasa e calma, dá pra atravessar a pé na maré baixa ou de caiaque/sup. Ótimo pra um dia mais tranquilo (leia-se: dia seguinte da festa).</p></div>
+      </div>
+      <div class="dica">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 21V8a4 4 0 0 1 8 0"/><path d="M5 21h14"/><path d="M16 8c2.5 0 4 1.5 4 4"/><circle cx="18" cy="5" r="1.6"/></svg></div>
+        <div><b>Boulevard Canal</b><p>Orla do canal com bares e restaurantes — point da noite em Cabo Frio. Bom pra esquenta antes de balada.</p></div>
+      </div>
+      <div class="dica">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 6h12l-1.5 14h-9L6 6Z"/><path d="M9 6a3 3 0 0 1 6 0"/></svg></div>
+        <div><b>Rua dos Biquínis</b><p>Mais de 100 lojas de moda praia com preço de fábrica. Programa rápido se sobrar tempo — e ótimo pro lado da Fefe transformar em missão oficial.</p></div>
+      </div>
+      <div class="dica">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M7 14V8M12 14V6M17 14V9"/><path d="M7 8c0-1.5 1-2 1-2M12 6c0-1.5 1-2 1-2M17 9c0-1.5 1-2 1-2" stroke-dasharray="0.1 3"/></svg></div>
+        <div><b>Churrasco na casa</b><p>Clássico de sexta à noite. Confirmar se a casa tem churrasqueira, e dividir: um fica da carne, outro das bebidas, outro do carvão/gelo.</p></div>
+      </div>
     </div>
   </section>
 
@@ -237,10 +315,10 @@
     <h2>Convidados <small>toque no status pra alternar</small></h2>
     <div class="card" id="listaGalera"></div>
     <div class="addbar">
-      <input id="inpPessoa" placeholder="Nome do brother" onkeydown="if(event.key==='Enter')addPessoa()">
+      <input id="inpPessoa" placeholder="Nome do convidado" onkeydown="if(event.key==='Enter')addPessoa()">
       <button onclick="addPessoa()">+</button>
     </div>
-    <p class="hint">Status: <b>Confirmado</b> entra no rateio · <b>Pendente</b> ainda não respondeu · <b>Fora</b> não vai. O "$" marca quem já pagou a parte dele.</p>
+    <p class="hint">Status: <b>Confirmado</b> entra no rateio · <b>Pendente</b> ainda não respondeu · <b>Fora</b> não vai. O "$" marca quem já pagou a parte dele. Cada lado (Fefe/Pablo) tem a própria lista.</p>
   </section>
 
   <!-- ================= GRANA ================= -->
@@ -250,6 +328,7 @@
       <div class="k" id="rateioLbl">por pessoa confirmada</div>
       <div class="progress"><i id="progBar" style="width:0%"></i></div>
       <div class="prog-lbl"><span id="progPago">R$ 0 arrecadado</span><span id="progFalta">falta R$ 0</span></div>
+      <svg class="ondas" viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M0 16 Q25 4 50 16 T100 16 T150 16 T200 16 T250 16 T300 16 T350 16 T400 16 V26 H0 Z" fill="#FBF1DC"/></svg>
     </div>
 
     <h2>Custos <small>toque no valor pra editar</small></h2>
@@ -264,7 +343,7 @@
 
     <h2>Quem já pagou</h2>
     <div class="card" id="listaPagamentos"></div>
-    <p class="hint">Dica: crie a chave Pix da vaquinha e cole nas Notas gerais, na aba Resumo.</p>
+    <p class="hint">Dica: crie a chave Pix da vaquinha e cole nas Notas, na aba Resumo.</p>
   </section>
 
   <!-- ================= ROTEIRO ================= -->
@@ -292,7 +371,7 @@
       <button onclick="zerar()">Zerar tudo</button>
       <input type="file" id="impFile" accept=".json" style="display:none" onchange="importar(this)">
     </div>
-    <p class="hint">Os dados ficam salvos neste navegador/aparelho. Use Exportar/Importar pra levar pra outro celular ou fazer backup.</p>
+    <p class="hint">Os dados ficam salvos neste navegador/aparelho (os dois lados juntos). Use Exportar/Importar pra levar pra outro celular ou fazer backup.</p>
   </section>
 
 </div>
@@ -316,63 +395,93 @@
 </nav>
 
 <script>
-const KEY='despedida-cabofrio-v1';
+const KEY='despedida-cabofrio-v2';
+const KEY_V1='despedida-cabofrio-v1';
 let uid=()=> 'i'+Math.random().toString(36).slice(2,9);
 
-const SEED={
-  config:{titulo:'Despedida do Pablo', local:'Cabo Frio – RJ', data:''},
-  notas:'',
-  pessoas:[],
-  custos:[
-    {id:uid(),desc:'Casa / pousada (diárias)',valor:0},
-    {id:uid(),desc:'Churrasco (carne + acompanhamentos)',valor:0},
-    {id:uid(),desc:'Bebidas',valor:0},
-    {id:uid(),desc:'Passeio de lancha (Arraial)',valor:0},
-    {id:uid(),desc:'Gasolina + pedágio',valor:0},
-    {id:uid(),desc:'Gelo + carvão + descartáveis',valor:0}
-  ],
-  dias:[
-    {id:uid(),nome:'Sexta — chegada',itens:[
-      {id:uid(),hora:'16:00',txt:'Saída / viagem'},
-      {id:uid(),hora:'20:00',txt:'Check-in na casa + mercado (bebida e gelo)'},
-      {id:uid(),hora:'21:30',txt:'Churrasco de abertura'}
-    ]},
-    {id:uid(),nome:'Sábado — dia cheio',itens:[
-      {id:uid(),hora:'09:00',txt:'Café + saída pra Arraial do Cabo'},
-      {id:uid(),hora:'10:30',txt:'Passeio de lancha (Gruta Azul, Prainhas)'},
-      {id:uid(),hora:'15:00',txt:'Almoço tardio em Arraial'},
-      {id:uid(),hora:'19:00',txt:'Volta pra casa + descanso'},
-      {id:uid(),hora:'22:00',txt:'Esquenta + Boulevard Canal'}
-    ]},
-    {id:uid(),nome:'Domingo — recuperação',itens:[
-      {id:uid(),hora:'10:00',txt:'Ilha do Japonês (água calma, zero esforço)'},
-      {id:uid(),hora:'13:00',txt:'Almoço + arrumar a casa'},
-      {id:uid(),hora:'16:00',txt:'Check-out e volta'}
-    ]}
-  ],
-  check:[
-    {id:uid(),txt:'Fechar a casa/pousada (confirmar churrasqueira)',done:false},
-    {id:uid(),txt:'Reservar lancha em Arraial pro grupo',done:false},
-    {id:uid(),txt:'Criar grupo no WhatsApp',done:false},
-    {id:uid(),txt:'Definir caronas (quem vai no carro de quem)',done:false},
-    {id:uid(),txt:'Caixa de som',done:false},
-    {id:uid(),txt:'Cooler',done:false},
-    {id:uid(),txt:'Baralho / jogos',done:false},
-    {id:uid(),txt:'Protetor solar',done:false},
-    {id:uid(),txt:'Kit ressaca (água, isotônico, remédio)',done:false},
-    {id:uid(),txt:'Canga / cadeiras de praia',done:false},
-    {id:uid(),txt:'Fantasia / camiseta do noivo',done:false}
-  ]
-};
+function seedCustos(){return [
+  {id:uid(),desc:'Casa / pousada (diárias)',valor:0},
+  {id:uid(),desc:'Churrasco (carne + acompanhamentos)',valor:0},
+  {id:uid(),desc:'Bebidas',valor:0},
+  {id:uid(),desc:'Passeio de lancha (Arraial)',valor:0},
+  {id:uid(),desc:'Gasolina + pedágio',valor:0},
+  {id:uid(),desc:'Gelo + carvão + descartáveis',valor:0}
+];}
+function seedDias(){return [
+  {id:uid(),nome:'Sexta — chegada',itens:[
+    {id:uid(),hora:'16:00',txt:'Saída / viagem'},
+    {id:uid(),hora:'20:00',txt:'Check-in na casa + mercado (bebida e gelo)'},
+    {id:uid(),hora:'21:30',txt:'Churrasco de abertura'}
+  ]},
+  {id:uid(),nome:'Sábado — dia cheio',itens:[
+    {id:uid(),hora:'09:00',txt:'Café + saída pra Arraial do Cabo'},
+    {id:uid(),hora:'10:30',txt:'Passeio de lancha (Gruta Azul, Prainhas)'},
+    {id:uid(),hora:'15:00',txt:'Almoço tardio em Arraial'},
+    {id:uid(),hora:'19:00',txt:'Volta pra casa + descanso'},
+    {id:uid(),hora:'22:00',txt:'Esquenta + Boulevard Canal'}
+  ]},
+  {id:uid(),nome:'Domingo — recuperação',itens:[
+    {id:uid(),hora:'10:00',txt:'Ilha do Japonês (água calma, zero esforço)'},
+    {id:uid(),hora:'13:00',txt:'Almoço + arrumar a casa'},
+    {id:uid(),hora:'16:00',txt:'Check-out e volta'}
+  ]}
+];}
+function seedCheck(quem){
+  const base=[
+    'Fechar a casa/pousada (confirmar churrasqueira)',
+    'Reservar lancha em Arraial pro grupo',
+    'Criar grupo no WhatsApp',
+    'Definir caronas (quem vai no carro de quem)',
+    'Caixa de som','Cooler','Baralho / jogos','Protetor solar',
+    'Kit ressaca (água, isotônico, remédio)','Canga / cadeiras de praia'
+  ];
+  base.push(quem==='fefe'?'Faixa + acessórios da noiva':'Fantasia / camiseta do noivo');
+  return base.map(txt=>({id:uid(),txt,done:false}));
+}
+function seedLado(quem){
+  return {notas:'',pessoas:[],custos:seedCustos(),dias:seedDias(),check:seedCheck(quem)};
+}
+function seedTudo(){
+  return {
+    config:{titulo:'Despedida Fefe & Pablo',local:'Cabo Frio – RJ',data:''},
+    lado:'pablo',
+    lados:{fefe:seedLado('fefe'),pablo:seedLado('pablo')}
+  };
+}
 
 let S;
-try{ S=JSON.parse(localStorage.getItem(KEY)) || structuredClone(SEED); }
-catch(e){ S=structuredClone(SEED); }
+try{
+  S=JSON.parse(localStorage.getItem(KEY));
+  if(!S||!S.lados) throw 0;
+}catch(e){
+  S=seedTudo();
+  // migra dados da versão anterior (viram o lado do Pablo)
+  try{
+    const v1=JSON.parse(localStorage.getItem(KEY_V1));
+    if(v1&&v1.pessoas){
+      S.lados.pablo={notas:v1.notas||'',pessoas:v1.pessoas,custos:v1.custos,dias:v1.dias,check:v1.check};
+      if(v1.config&&v1.config.data)S.config.data=v1.config.data;
+    }
+  }catch(e2){}
+  localStorage.setItem(KEY,JSON.stringify(S));
+}
 
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const cur=()=>S.lados[S.lado];
 const $=id=>document.getElementById(id);
 const brl=v=>'R$ '+(v||0).toLocaleString('pt-BR',{maximumFractionDigits:0});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== lado Fefe / Pablo ===== */
+function setLado(l){ S.lado=l; save(); renderAll(); }
+function renderLado(){
+  document.body.className='lado-'+S.lado;
+  $('swFefe').className=S.lado==='fefe'?'on-fefe':'';
+  $('swPablo').className=S.lado==='pablo'?'on-pablo':'';
+  const nome=S.lado==='fefe'?'Fefe':'Pablo';
+  $('ladoNome').textContent=nome;
+  $('lblNotas').textContent='do lado d'+(S.lado==='fefe'?'a Fefe':'o Pablo');
+}
 
 /* ===== navegação ===== */
 function go(t){
@@ -392,16 +501,17 @@ function editConfig(campo){
 function setData(v){ S.config.data=v; save(); renderCountdown(); }
 
 function renderHeader(){
-  $('hTitulo').textContent=S.config.titulo;
-  $('hLocal').textContent=S.config.local;
-  document.title=S.config.titulo+' — Cabo Frio';
+  const t=S.config.titulo;
+  $('hTitulo').innerHTML=esc(t).replace(/&amp;| e /,m=>m===' e '?' <span class="amp">&amp;</span> ':'<span class="amp">&amp;</span>');
+  $('hLocal').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4-4-7-7.6-7-11a7 7 0 0 1 14 0c0 3.4-3 7-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(S.config.local);
+  document.title=t+' — Cabo Frio';
 }
 function renderCountdown(){
   $('inpData').value=S.config.data||'';
   if(!S.config.data){ $('cdDias').textContent='—'; $('cdLbl').textContent='defina a data →'; return; }
   const alvo=new Date(S.config.data+'T00:00:00');
   const dias=Math.ceil((alvo-new Date())/(1000*60*60*24));
-  if(dias>1){ $('cdDias').textContent=dias; $('cdLbl').textContent='dias restantes'; }
+  if(dias>1){ $('cdDias').textContent=dias; $('cdLbl').textContent='dias pro mergulho'; }
   else if(dias===1){ $('cdDias').textContent='1'; $('cdLbl').textContent='dia — é amanhã!'; }
   else if(dias===0){ $('cdDias').textContent='HOJE'; $('cdLbl').textContent='bora!'; }
   else { $('cdDias').textContent='✓'; $('cdLbl').textContent='já rolou — que fase'; }
@@ -413,31 +523,32 @@ const stPill={confirmado:['ok','Confirmado'],pendente:['warn','Pendente'],fora:[
 
 function addPessoa(){
   const i=$('inpPessoa'); const n=i.value.trim(); if(!n)return;
-  S.pessoas.push({id:uid(),nome:n,status:'pendente',pagou:false});
+  cur().pessoas.push({id:uid(),nome:n,status:'pendente',pagou:false});
   i.value=''; save(); renderAll();
 }
 function cicloStatus(id){
-  const p=S.pessoas.find(p=>p.id===id);
+  const p=cur().pessoas.find(p=>p.id===id);
   p.status=STATUS[(STATUS.indexOf(p.status)+1)%3];
   if(p.status==='fora')p.pagou=false;
   save(); renderAll();
 }
 function togglePagou(id){
-  const p=S.pessoas.find(p=>p.id===id); p.pagou=!p.pagou; save(); renderAll();
+  const p=cur().pessoas.find(p=>p.id===id); p.pagou=!p.pagou; save(); renderAll();
 }
 function editPessoa(id){
-  const p=S.pessoas.find(p=>p.id===id);
+  const p=cur().pessoas.find(p=>p.id===id);
   const n=prompt('Nome:',p.nome);
   if(n!==null && n.trim()){ p.nome=n.trim(); save(); renderAll(); }
 }
 function delPessoa(id){
-  const p=S.pessoas.find(p=>p.id===id);
-  if(confirm('Remover '+p.nome+'?')){ S.pessoas=S.pessoas.filter(x=>x.id!==id); save(); renderAll(); }
+  const p=cur().pessoas.find(p=>p.id===id);
+  if(confirm('Remover '+p.nome+'?')){ cur().pessoas=cur().pessoas.filter(x=>x.id!==id); save(); renderAll(); }
 }
 function renderGalera(){
   const el=$('listaGalera');
-  if(!S.pessoas.length){ el.innerHTML='<div class="empty">Adicione a galera aí embaixo 👇</div>'; return; }
-  el.innerHTML=S.pessoas.map(p=>{
+  const ps=cur().pessoas;
+  if(!ps.length){ el.innerHTML='<div class="empty">Adicione a galera aí embaixo</div>'; return; }
+  el.innerHTML=ps.map(p=>{
     const [cls,lbl]=stPill[p.status];
     return `<div class="row">
       <div class="txt" onclick="editPessoa('${p.id}')">${esc(p.nome)}</div>
@@ -451,36 +562,37 @@ function renderGalera(){
 /* ===== grana ===== */
 function addCusto(){
   const i=$('inpCusto'); const d=i.value.trim(); if(!d)return;
-  S.custos.push({id:uid(),desc:d,valor:0});
+  cur().custos.push({id:uid(),desc:d,valor:0});
   i.value=''; save(); renderAll();
-  editValor(S.custos[S.custos.length-1].id);
+  editValor(cur().custos[cur().custos.length-1].id);
 }
 function editValor(id){
-  const c=S.custos.find(c=>c.id===id);
+  const c=cur().custos.find(c=>c.id===id);
   const v=prompt('Valor de "'+c.desc+'" (R$):',c.valor||'');
   if(v===null)return;
   const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));
   c.valor=isNaN(n)?0:n; save(); renderAll();
 }
 function editCustoDesc(id){
-  const c=S.custos.find(c=>c.id===id);
+  const c=cur().custos.find(c=>c.id===id);
   const d=prompt('Descrição:',c.desc);
   if(d!==null && d.trim()){ c.desc=d.trim(); save(); renderAll(); }
 }
 function delCusto(id){
-  const c=S.custos.find(c=>c.id===id);
-  if(confirm('Remover "'+c.desc+'"?')){ S.custos=S.custos.filter(x=>x.id!==id); save(); renderAll(); }
+  const c=cur().custos.find(c=>c.id===id);
+  if(confirm('Remover "'+c.desc+'"?')){ cur().custos=cur().custos.filter(x=>x.id!==id); save(); renderAll(); }
 }
 function renderGrana(){
   const el=$('listaCustos');
-  el.innerHTML=S.custos.length?S.custos.map(c=>`<div class="row">
+  const cs=cur().custos;
+  el.innerHTML=cs.length?cs.map(c=>`<div class="row">
       <div class="txt" onclick="editCustoDesc('${c.id}')">${esc(c.desc)}</div>
       <span class="money" onclick="editValor('${c.id}')">${brl(c.valor)}</span>
       <button class="del" onclick="delCusto('${c.id}')">×</button>
     </div>`).join(''):'<div class="empty">Nenhum custo ainda</div>';
 
-  const total=S.custos.reduce((a,c)=>a+(c.valor||0),0);
-  const conf=S.pessoas.filter(p=>p.status==='confirmado');
+  const total=cs.reduce((a,c)=>a+(c.valor||0),0);
+  const conf=cur().pessoas.filter(p=>p.status==='confirmado');
   const rateio=conf.length?total/conf.length:0;
   const arrecadado=conf.filter(p=>p.pagou).length*rateio;
 
@@ -497,7 +609,6 @@ function renderGrana(){
       <button class="pill ${p.pagou?'ok':'warn'}" onclick="togglePagou('${p.id}')">${p.pagou?'Pagou '+brl(rateio):'Deve '+brl(rateio)}</button>
     </div>`).join(''):'<div class="empty">Ninguém confirmado ainda — vai na aba Galera</div>';
 
-  // stats do resumo
   $('stConfirmados').textContent=conf.length;
   $('stTotal').textContent=brl(total);
   $('stPorPessoa').textContent=brl(rateio);
@@ -506,43 +617,44 @@ function renderGrana(){
 /* ===== roteiro ===== */
 function addDia(){
   const i=$('inpDia'); const n=i.value.trim(); if(!n)return;
-  S.dias.push({id:uid(),nome:n,itens:[]});
+  cur().dias.push({id:uid(),nome:n,itens:[]});
   i.value=''; save(); renderAll();
 }
 function editDia(id){
-  const d=S.dias.find(d=>d.id===id);
+  const d=cur().dias.find(d=>d.id===id);
   const n=prompt('Nome do dia:',d.nome);
   if(n!==null && n.trim()){ d.nome=n.trim(); save(); renderAll(); }
 }
 function delDia(id){
-  const d=S.dias.find(d=>d.id===id);
-  if(confirm('Remover "'+d.nome+'" e todas as atividades?')){ S.dias=S.dias.filter(x=>x.id!==id); save(); renderAll(); }
+  const d=cur().dias.find(d=>d.id===id);
+  if(confirm('Remover "'+d.nome+'" e todas as atividades?')){ cur().dias=cur().dias.filter(x=>x.id!==id); save(); renderAll(); }
 }
 function addAtv(diaId){
-  const d=S.dias.find(d=>d.id===diaId);
+  const d=cur().dias.find(d=>d.id===diaId);
   const txt=prompt('Atividade:'); if(!txt||!txt.trim())return;
   const hora=prompt('Hora (ex.: 14:00):','')||'';
   d.itens.push({id:uid(),hora:hora.trim(),txt:txt.trim()});
   save(); renderAll();
 }
 function editAtv(diaId,id,campo){
-  const d=S.dias.find(d=>d.id===diaId);
+  const d=cur().dias.find(d=>d.id===diaId);
   const a=d.itens.find(a=>a.id===id);
   const v=prompt(campo==='hora'?'Hora:':'Atividade:',a[campo]);
   if(v!==null){ a[campo]=v.trim(); save(); renderAll(); }
 }
 function delAtv(diaId,id){
-  const d=S.dias.find(d=>d.id===diaId);
+  const d=cur().dias.find(d=>d.id===diaId);
   d.itens=d.itens.filter(a=>a.id!==id); save(); renderAll();
 }
 function renderRoteiro(){
   const el=$('listaRoteiro');
-  if(!S.dias.length){ el.innerHTML='<div class="card"><div class="empty">Adicione os dias da viagem</div></div>'; return; }
-  el.innerHTML=S.dias.map(d=>`<div class="card" style="margin-bottom:12px">
+  const ds=cur().dias;
+  if(!ds.length){ el.innerHTML='<div class="card"><div class="empty">Adicione os dias da viagem</div></div>'; return; }
+  el.innerHTML=ds.map(d=>`<div class="card" style="margin-bottom:12px">
     <div class="dia-head">
       <span onclick="editDia('${d.id}')">${esc(d.nome)}</span>
       <span>
-        <button class="pill" onclick="addAtv('${d.id}')">+ atividade</button>
+        <button class="pill accent" onclick="addAtv('${d.id}')">+ atividade</button>
         <button class="del" onclick="delDia('${d.id}')">×</button>
       </span>
     </div>
@@ -557,19 +669,19 @@ function renderRoteiro(){
 /* ===== checklist ===== */
 function addCheck(){
   const i=$('inpCheck'); const t=i.value.trim(); if(!t)return;
-  S.check.push({id:uid(),txt:t,done:false});
+  cur().check.push({id:uid(),txt:t,done:false});
   i.value=''; save(); renderAll();
 }
 function toggleCheck(id){
-  const c=S.check.find(c=>c.id===id); c.done=!c.done; save(); renderAll();
+  const c=cur().check.find(c=>c.id===id); c.done=!c.done; save(); renderAll();
 }
 function delCheckItem(id,ev){
   ev.stopPropagation();
-  S.check=S.check.filter(c=>c.id!==id); save(); renderAll();
+  cur().check=cur().check.filter(c=>c.id!==id); save(); renderAll();
 }
 function renderCheck(){
   const el=$('listaCheck');
-  const ordenado=[...S.check].sort((a,b)=>a.done-b.done);
+  const ordenado=[...cur().check].sort((a,b)=>a.done-b.done);
   el.innerHTML=ordenado.length?ordenado.map(c=>`<div class="row ${c.done?'done':''}" onclick="toggleCheck('${c.id}')">
       <span class="pill ${c.done?'ok':''}" style="min-width:30px;text-align:center">${c.done?'✓':''}&nbsp;</span>
       <div class="txt">${esc(c.txt)}</div>
@@ -582,7 +694,7 @@ function exportar(){
   const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='despedida-cabo-frio-backup.json';
+  a.download='despedida-fefe-pablo-backup.json';
   a.click();
 }
 function importar(inp){
@@ -591,24 +703,24 @@ function importar(inp){
   r.onload=()=>{
     try{
       const d=JSON.parse(r.result);
-      if(!d.config||!d.pessoas) throw 0;
+      if(!d.config||!d.lados) throw 0;
       S=d; save(); renderAll();
       alert('Dados importados!');
-    }catch(e){ alert('Arquivo inválido.'); }
+    }catch(e){ alert('Arquivo inválido (precisa ser um backup deste app).'); }
   };
   r.readAsText(f);
   inp.value='';
 }
 function zerar(){
-  if(confirm('Apagar TUDO e voltar ao modelo inicial?') && confirm('Certeza? Não tem volta (a não ser que tenha exportado backup).')){
-    S=structuredClone(SEED); save(); renderAll();
+  if(confirm('Apagar TUDO (os dois lados) e voltar ao modelo inicial?') && confirm('Certeza? Não tem volta (a não ser que tenha exportado backup).')){
+    S=seedTudo(); save(); renderAll();
   }
 }
 
 /* ===== render geral ===== */
 function renderAll(){
-  renderHeader(); renderCountdown(); renderGalera(); renderGrana(); renderRoteiro(); renderCheck();
-  $('notas').value=S.notas||'';
+  renderLado(); renderHeader(); renderCountdown(); renderGalera(); renderGrana(); renderRoteiro(); renderCheck();
+  $('notas').value=cur().notas||'';
 }
 renderAll();
 setInterval(renderCountdown,60000);
