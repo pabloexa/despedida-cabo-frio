@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Despedida — Cabo Frio</title>
+<style>
+  :root{
+    --bg:#101318;
+    --card:#181d24;
+    --card2:#1f252e;
+    --border:#2a323d;
+    --text:#e8ecf1;
+    --muted:#8b96a5;
+    --accent:#ffb020;
+    --accent-dark:#c9880e;
+    --green:#3ecf6e;
+    --red:#ff5c5c;
+    --blue:#5aa9ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+    padding-bottom:90px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:16px}
+
+  /* ===== Header ===== */
+  header{padding:22px 0 8px}
+  header .kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  header h1{font-size:26px;font-weight:800;margin-top:4px;line-height:1.2;cursor:pointer}
+  header .sub{color:var(--muted);font-size:14px;margin-top:4px;cursor:pointer}
+
+  /* ===== Countdown ===== */
+  .countdown{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px;
+    margin-top:16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .countdown .big{font-size:42px;font-weight:800;color:var(--accent);line-height:1}
+  .countdown .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+  .countdown input[type=date]{
+    background:var(--card2);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:15px;
+    font-family:inherit;
+    color-scheme:dark;
+  }
+
+  /* ===== Stats ===== */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+  .stat .v{font-size:22px;font-weight:800}
+  .stat .k{color:var(--muted);font-size:11.5px;margin-top:3px}
+  .stat.g .v{color:var(--green)}
+  .stat.a .v{color:var(--accent)}
+  .stat.b .v{color:var(--blue)}
+
+  /* ===== Tabs ===== */
+  nav{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    background:#14181f;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-around;
+    padding:8px 6px calc(10px + env(safe-area-inset-bottom));
+    z-index:50;
+  }
+  nav button{
+    background:none;border:none;color:var(--muted);
+    font-size:12px;font-weight:600;font-family:inherit;
+    padding:8px 10px;border-radius:10px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+  }
+  nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  nav button.on{color:var(--accent);background:rgba(255,176,32,.1)}
+
+  .tab{display:none}
+  .tab.on{display:block}
+
+  /* ===== Cards / sections ===== */
+  h2{font-size:17px;font-weight:700;margin:22px 0 10px}
+  h2 small{color:var(--muted);font-weight:500;font-size:13px;margin-left:6px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .row{
+    display:flex;align-items:center;gap:10px;
+    padding:13px 14px;border-bottom:1px solid var(--border);
+  }
+  .row:last-child{border-bottom:none}
+  .row .txt{flex:1;min-width:0;font-size:15px;cursor:pointer}
+  .row .txt .d{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .row.done .txt{color:var(--muted);text-decoration:line-through}
+
+  .pill{
+    font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;
+    border:1px solid var(--border);color:var(--muted);cursor:pointer;
+    background:var(--card2);white-space:nowrap;font-family:inherit;
+  }
+  .pill.ok{background:rgba(62,207,110,.12);border-color:rgba(62,207,110,.4);color:var(--green)}
+  .pill.warn{background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.4);color:var(--accent)}
+  .pill.no{background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.35);color:var(--red)}
+
+  .del{
+    background:none;border:none;color:var(--muted);font-size:20px;
+    cursor:pointer;padding:4px 8px;line-height:1;font-family:inherit;
+  }
+  .del:active{color:var(--red)}
+
+  .money{font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer}
+
+  /* ===== Add bar ===== */
+  .addbar{display:flex;gap:8px;margin-top:10px}
+  .addbar input{
+    flex:1;background:var(--card);border:1px solid var(--border);
+    color:var(--text);border-radius:12px;padding:12px 14px;
+    font-size:15px;font-family:inherit;min-width:0;
+  }
+  .addbar input::placeholder{color:var(--muted)}
+  .addbar button{
+    background:var(--accent);border:none;color:#1a1205;
+    font-weight:800;font-size:15px;border-radius:12px;
+    padding:0 18px;cursor:pointer;font-family:inherit;
+  }
+  .addbar button:active{background:var(--accent-dark)}
+
+  /* ===== Grana ===== */
+  .total-bar{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:14px;background:var(--card2);border-top:1px solid var(--border);
+  }
+  .total-bar b{font-size:18px}
+  .rateio{
+    background:var(--card);border:1px solid var(--accent);border-radius:14px;
+    padding:16px;margin-top:12px;text-align:center;
+  }
+  .rateio .v{font-size:30px;font-weight:800;color:var(--accent)}
+  .rateio .k{color:var(--muted);font-size:13px;margin-top:2px}
+  .progress{
+    height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:12px;
+  }
+  .progress i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+  .prog-lbl{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:6px}
+
+  /* ===== Roteiro ===== */
+  .dia-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:13px 14px;background:var(--card2);
+    font-weight:700;font-size:15px;cursor:pointer;
+  }
+  .dia-head .del{font-size:16px}
+  .hora{
+    color:var(--accent);font-weight:700;font-size:13px;
+    min-width:48px;cursor:pointer;
+  }
+
+  /* ===== Dicas ===== */
+  .dica{padding:13px 14px;border-bottom:1px solid var(--border)}
+  .dica:last-child{border-bottom:none}
+  .dica b{font-size:14.5px}
+  .dica p{color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45}
+
+  /* ===== Notas ===== */
+  textarea{
+    width:100%;background:var(--card);border:1px solid var(--border);
+    color:var(--text);border-radius:14px;padding:14px;font-size:15px;
+    font-family:inherit;min-height:110px;resize:vertical;line-height:1.5;
+  }
+  textarea::placeholder{color:var(--muted)}
+
+  /* ===== Footer tools ===== */
+  .tools{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+  .tools button{
+    background:var(--card);border:1px solid var(--border);color:var(--muted);
+    font-size:13px;font-weight:600;border-radius:10px;padding:10px 14px;
+    cursor:pointer;font-family:inherit;
+  }
+  .empty{padding:20px 14px;color:var(--muted);font-size:14px;text-align:center}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Despedida de solteiro</div>
+    <h1 id="hTitulo" onclick="editConfig('titulo')">Despedida do Pablo</h1>
+    <div class="sub" id="hLocal" onclick="editConfig('local')">Cabo Frio – RJ</div>
+  </header>
+
+  <!-- ================= RESUMO ================= -->
+  <section class="tab on" id="tab-resumo">
+    <div class="countdown">
+      <div>
+        <div class="big" id="cdDias">—</div>
+        <div class="lbl" id="cdLbl">defina a data →</div>
+      </div>
+      <input type="date" id="inpData" onchange="setData(this.value)">
+    </div>
+
+    <div class="stats">
+      <div class="stat g"><div class="v" id="stConfirmados">0</div><div class="k">confirmados</div></div>
+      <div class="stat a"><div class="v" id="stTotal">R$ 0</div><div class="k">custo total</div></div>
+      <div class="stat b"><div class="v" id="stPorPessoa">R$ 0</div><div class="k">por pessoa</div></div>
+    </div>
+
+    <h2>Notas gerais</h2>
+    <textarea id="notas" placeholder="Endereço da casa/pousada, link da reserva, código do portão, grupo do WhatsApp..." oninput="S.notas=this.value;save()"></textarea>
+
+    <h2>Dicas de Cabo Frio <small>pra montar o roteiro</small></h2>
+    <div class="card">
+      <div class="dica"><b>Praia do Forte</b><p>A principal de Cabo Frio — areia branca, água clara. Vale chegar cedo no fim de semana pra pegar lugar bom. Quiosques com estrutura pra passar o dia.</p></div>
+      <div class="dica"><b>Passeio de lancha em Arraial do Cabo</b><p>A ~30 min de carro. O famoso "Caribe brasileiro": Praia do Farol, Gruta Azul, Prainhas do Pontal do Atalaia. Reservar com antecedência — sai mais barato fechando pro grupo todo e costuma lotar.</p></div>
+      <div class="dica"><b>Ilha do Japonês</b><p>Água rasa e calma, dá pra atravessar a pé na maré baixa ou de caiaque/sup. Ótimo pra um dia mais tranquilo (leia-se: dia seguinte da festa).</p></div>
+      <div class="dica"><b>Boulevard Canal</b><p>Orla do canal com bares e restaurantes — point da noite em Cabo Frio. Bom pra esquenta antes de balada.</p></div>
+      <div class="dica"><b>Rua dos Biquínis</b><p>Mais de 100 lojas de moda praia com preço de fábrica. Programa rápido se sobrar tempo (ou pra levar lembrança pra noiva e ganhar pontos).</p></div>
+      <div class="dica"><b>Churrasco na casa</b><p>Clássico de sexta à noite. Confirmar se a casa tem churrasqueira, e dividir: um fica da carne, outro das bebidas, outro do carvão/gelo.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= GALERA ================= -->
+  <section class="tab" id="tab-galera">
+    <h2>Convidados <small>toque no status pra alternar</small></h2>
+    <div class="card" id="listaGalera"></div>
+    <div class="addbar">
+      <input id="inpPessoa" placeholder="Nome do brother" onkeydown="if(event.key==='Enter')addPessoa()">
+      <button onclick="addPessoa()">+</button>
+    </div>
+    <p class="hint">Status: <b>Confirmado</b> entra no rateio · <b>Pendente</b> ainda não respondeu · <b>Fora</b> não vai. O "$" marca quem já pagou a parte dele.</p>
+  </section>
+
+  <!-- ================= GRANA ================= -->
+  <section class="tab" id="tab-grana">
+    <div class="rateio">
+      <div class="v" id="rateioValor">R$ 0</div>
+      <div class="k" id="rateioLbl">por pessoa confirmada</div>
+      <div class="progress"><i id="progBar" style="width:0%"></i></div>
+      <div class="prog-lbl"><span id="progPago">R$ 0 arrecadado</span><span id="progFalta">falta R$ 0</span></div>
+    </div>
+
+    <h2>Custos <small>toque no valor pra editar</small></h2>
+    <div class="card">
+      <div id="listaCustos"></div>
+      <div class="total-bar"><span>Total</span><b id="custoTotal">R$ 0</b></div>
+    </div>
+    <div class="addbar">
+      <input id="inpCusto" placeholder="Novo custo (ex.: Bebidas)" onkeydown="if(event.key==='Enter')addCusto()">
+      <button onclick="addCusto()">+</button>
+    </div>
+
+    <h2>Quem já pagou</h2>
+    <div class="card" id="listaPagamentos"></div>
+    <p class="hint">Dica: crie a chave Pix da vaquinha e cole nas Notas gerais, na aba Resumo.</p>
+  </section>
+
+  <!-- ================= ROTEIRO ================= -->
+  <section class="tab" id="tab-roteiro">
+    <h2>Roteiro <small>toque na hora ou atividade pra editar</small></h2>
+    <div id="listaRoteiro"></div>
+    <div class="addbar">
+      <input id="inpDia" placeholder="Novo dia (ex.: Sábado 14/11)" onkeydown="if(event.key==='Enter')addDia()">
+      <button onclick="addDia()">+</button>
+    </div>
+  </section>
+
+  <!-- ================= CHECKLIST ================= -->
+  <section class="tab" id="tab-check">
+    <h2>Checklist <small>toque pra marcar</small></h2>
+    <div class="card" id="listaCheck"></div>
+    <div class="addbar">
+      <input id="inpCheck" placeholder="Novo item" onkeydown="if(event.key==='Enter')addCheck()">
+      <button onclick="addCheck()">+</button>
+    </div>
+
+    <div class="tools">
+      <button onclick="exportar()">Exportar dados</button>
+      <button onclick="document.getElementById('impFile').click()">Importar</button>
+      <button onclick="zerar()">Zerar tudo</button>
+      <input type="file" id="impFile" accept=".json" style="display:none" onchange="importar(this)">
+    </div>
+    <p class="hint">Os dados ficam salvos neste navegador/aparelho. Use Exportar/Importar pra levar pra outro celular ou fazer backup.</p>
+  </section>
+
+</div>
+
+<nav>
+  <button id="nav-resumo" class="on" onclick="go('resumo')">
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Resumo
+  </button>
+  <button id="nav-galera" onclick="go('galera')">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5.5a3.5 3.5 0 010 5.4M18.5 20c0-2.6-1.2-4.3-3-5.1"/></svg>Galera
+  </button>
+  <button id="nav-grana" onclick="go('grana')">
+    <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><circle cx="12" cy="12.2" r="3"/></svg>Grana
+  </button>
+  <button id="nav-roteiro" onclick="go('roteiro')">
+    <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M4 10.5h16"/></svg>Roteiro
+  </button>
+  <button id="nav-check" onclick="go('check')">
+    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Lista
+  </button>
+</nav>
+
+<script>
+const KEY='despedida-cabofrio-v1';
+let uid=()=> 'i'+Math.random().toString(36).slice(2,9);
+
+const SEED={
+  config:{titulo:'Despedida do Pablo', local:'Cabo Frio – RJ', data:''},
+  notas:'',
+  pessoas:[],
+  custos:[
+    {id:uid(),desc:'Casa / pousada (diárias)',valor:0},
+    {id:uid(),desc:'Churrasco (carne + acompanhamentos)',valor:0},
+    {id:uid(),desc:'Bebidas',valor:0},
+    {id:uid(),desc:'Passeio de lancha (Arraial)',valor:0},
+    {id:uid(),desc:'Gasolina + pedágio',valor:0},
+    {id:uid(),desc:'Gelo + carvão + descartáveis',valor:0}
+  ],
+  dias:[
+    {id:uid(),nome:'Sexta — chegada',itens:[
+      {id:uid(),hora:'16:00',txt:'Saída / viagem'},
+      {id:uid(),hora:'20:00',txt:'Check-in na casa + mercado (bebida e gelo)'},
+      {id:uid(),hora:'21:30',txt:'Churrasco de abertura'}
+    ]},
+    {id:uid(),nome:'Sábado — dia cheio',itens:[
+      {id:uid(),hora:'09:00',txt:'Café + saída pra Arraial do Cabo'},
+      {id:uid(),hora:'10:30',txt:'Passeio de lancha (Gruta Azul, Prainhas)'},
+      {id:uid(),hora:'15:00',txt:'Almoço tardio em Arraial'},
+      {id:uid(),hora:'19:00',txt:'Volta pra casa + descanso'},
+      {id:uid(),hora:'22:00',txt:'Esquenta + Boulevard Canal'}
+    ]},
+    {id:uid(),nome:'Domingo — recuperação',itens:[
+      {id:uid(),hora:'10:00',txt:'Ilha do Japonês (água calma, zero esforço)'},
+      {id:uid(),hora:'13:00',txt:'Almoço + arrumar a casa'},
+      {id:uid(),hora:'16:00',txt:'Check-out e volta'}
+    ]}
+  ],
+  check:[
+    {id:uid(),txt:'Fechar a casa/pousada (confirmar churrasqueira)',done:false},
+    {id:uid(),txt:'Reservar lancha em Arraial pro grupo',done:false},
+    {id:uid(),txt:'Criar grupo no WhatsApp',done:false},
+    {id:uid(),txt:'Definir caronas (quem vai no carro de quem)',done:false},
+    {id:uid(),txt:'Caixa de som',done:false},
+    {id:uid(),txt:'Cooler',done:false},
+    {id:uid(),txt:'Baralho / jogos',done:false},
+    {id:uid(),txt:'Protetor solar',done:false},
+    {id:uid(),txt:'Kit ressaca (água, isotônico, remédio)',done:false},
+    {id:uid(),txt:'Canga / cadeiras de praia',done:false},
+    {id:uid(),txt:'Fantasia / camiseta do noivo',done:false}
+  ]
+};
+
+let S;
+try{ S=JSON.parse(localStorage.getItem(KEY)) || structuredClone(SEED); }
+catch(e){ S=structuredClone(SEED); }
+
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+(v||0).toLocaleString('pt-BR',{maximumFractionDigits:0});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== navegação ===== */
+function go(t){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('nav button').forEach(e=>e.classList.remove('on'));
+  $('tab-'+t).classList.add('on');
+  $('nav-'+t).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+/* ===== config / countdown ===== */
+function editConfig(campo){
+  const atual=S.config[campo];
+  const novo=prompt(campo==='titulo'?'Título:':'Local:',atual);
+  if(novo!==null && novo.trim()){ S.config[campo]=novo.trim(); save(); renderHeader(); }
+}
+function setData(v){ S.config.data=v; save(); renderCountdown(); }
+
+function renderHeader(){
+  $('hTitulo').textContent=S.config.titulo;
+  $('hLocal').textContent=S.config.local;
+  document.title=S.config.titulo+' — Cabo Frio';
+}
+function renderCountdown(){
+  $('inpData').value=S.config.data||'';
+  if(!S.config.data){ $('cdDias').textContent='—'; $('cdLbl').textContent='defina a data →'; return; }
+  const alvo=new Date(S.config.data+'T00:00:00');
+  const dias=Math.ceil((alvo-new Date())/(1000*60*60*24));
+  if(dias>1){ $('cdDias').textContent=dias; $('cdLbl').textContent='dias restantes'; }
+  else if(dias===1){ $('cdDias').textContent='1'; $('cdLbl').textContent='dia — é amanhã!'; }
+  else if(dias===0){ $('cdDias').textContent='HOJE'; $('cdLbl').textContent='bora!'; }
+  else { $('cdDias').textContent='✓'; $('cdLbl').textContent='já rolou — que fase'; }
+}
+
+/* ===== galera ===== */
+const STATUS=['confirmado','pendente','fora'];
+const stPill={confirmado:['ok','Confirmado'],pendente:['warn','Pendente'],fora:['no','Fora']};
+
+function addPessoa(){
+  const i=$('inpPessoa'); const n=i.value.trim(); if(!n)return;
+  S.pessoas.push({id:uid(),nome:n,status:'pendente',pagou:false});
+  i.value=''; save(); renderAll();
+}
+function cicloStatus(id){
+  const p=S.pessoas.find(p=>p.id===id);
+  p.status=STATUS[(STATUS.indexOf(p.status)+1)%3];
+  if(p.status==='fora')p.pagou=false;
+  save(); renderAll();
+}
+function togglePagou(id){
+  const p=S.pessoas.find(p=>p.id===id); p.pagou=!p.pagou; save(); renderAll();
+}
+function editPessoa(id){
+  const p=S.pessoas.find(p=>p.id===id);
+  const n=prompt('Nome:',p.nome);
+  if(n!==null && n.trim()){ p.nome=n.trim(); save(); renderAll(); }
+}
+function delPessoa(id){
+  const p=S.pessoas.find(p=>p.id===id);
+  if(confirm('Remover '+p.nome+'?')){ S.pessoas=S.pessoas.filter(x=>x.id!==id); save(); renderAll(); }
+}
+function renderGalera(){
+  const el=$('listaGalera');
+  if(!S.pessoas.length){ el.innerHTML='<div class="empty">Adicione a galera aí embaixo 👇</div>'; return; }
+  el.innerHTML=S.pessoas.map(p=>{
+    const [cls,lbl]=stPill[p.status];
+    return `<div class="row">
+      <div class="txt" onclick="editPessoa('${p.id}')">${esc(p.nome)}</div>
+      <button class="pill ${p.pagou?'ok':''}" onclick="togglePagou('${p.id}')">$${p.pagou?' pago':''}</button>
+      <button class="pill ${cls}" onclick="cicloStatus('${p.id}')">${lbl}</button>
+      <button class="del" onclick="delPessoa('${p.id}')">×</button>
+    </div>`;
+  }).join('');
+}
+
+/* ===== grana ===== */
+function addCusto(){
+  const i=$('inpCusto'); const d=i.value.trim(); if(!d)return;
+  S.custos.push({id:uid(),desc:d,valor:0});
+  i.value=''; save(); renderAll();
+  editValor(S.custos[S.custos.length-1].id);
+}
+function editValor(id){
+  const c=S.custos.find(c=>c.id===id);
+  const v=prompt('Valor de "'+c.desc+'" (R$):',c.valor||'');
+  if(v===null)return;
+  const n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));
+  c.valor=isNaN(n)?0:n; save(); renderAll();
+}
+function editCustoDesc(id){
+  const c=S.custos.find(c=>c.id===id);
+  const d=prompt('Descrição:',c.desc);
+  if(d!==null && d.trim()){ c.desc=d.trim(); save(); renderAll(); }
+}
+function delCusto(id){
+  const c=S.custos.find(c=>c.id===id);
+  if(confirm('Remover "'+c.desc+'"?')){ S.custos=S.custos.filter(x=>x.id!==id); save(); renderAll(); }
+}
+function renderGrana(){
+  const el=$('listaCustos');
+  el.innerHTML=S.custos.length?S.custos.map(c=>`<div class="row">
+      <div class="txt" onclick="editCustoDesc('${c.id}')">${esc(c.desc)}</div>
+      <span class="money" onclick="editValor('${c.id}')">${brl(c.valor)}</span>
+      <button class="del" onclick="delCusto('${c.id}')">×</button>
+    </div>`).join(''):'<div class="empty">Nenhum custo ainda</div>';
+
+  const total=S.custos.reduce((a,c)=>a+(c.valor||0),0);
+  const conf=S.pessoas.filter(p=>p.status==='confirmado');
+  const rateio=conf.length?total/conf.length:0;
+  const arrecadado=conf.filter(p=>p.pagou).length*rateio;
+
+  $('custoTotal').textContent=brl(total);
+  $('rateioValor').textContent=brl(rateio);
+  $('rateioLbl').textContent=conf.length?`por pessoa (${conf.length} confirmado${conf.length>1?'s':''})`:'confirme a galera pra calcular o rateio';
+  $('progBar').style.width=(total?Math.min(100,arrecadado/total*100):0)+'%';
+  $('progPago').textContent=brl(arrecadado)+' arrecadado';
+  $('progFalta').textContent='falta '+brl(Math.max(0,total-arrecadado));
+
+  const lp=$('listaPagamentos');
+  lp.innerHTML=conf.length?conf.map(p=>`<div class="row">
+      <div class="txt">${esc(p.nome)}</div>
+      <button class="pill ${p.pagou?'ok':'warn'}" onclick="togglePagou('${p.id}')">${p.pagou?'Pagou '+brl(rateio):'Deve '+brl(rateio)}</button>
+    </div>`).join(''):'<div class="empty">Ninguém confirmado ainda — vai na aba Galera</div>';
+
+  // stats do resumo
+  $('stConfirmados').textContent=conf.length;
+  $('stTotal').textContent=brl(total);
+  $('stPorPessoa').textContent=brl(rateio);
+}
+
+/* ===== roteiro ===== */
+function addDia(){
+  const i=$('inpDia'); const n=i.value.trim(); if(!n)return;
+  S.dias.push({id:uid(),nome:n,itens:[]});
+  i.value=''; save(); renderAll();
+}
+function editDia(id){
+  const d=S.dias.find(d=>d.id===id);
+  const n=prompt('Nome do dia:',d.nome);
+  if(n!==null && n.trim()){ d.nome=n.trim(); save(); renderAll(); }
+}
+function delDia(id){
+  const d=S.dias.find(d=>d.id===id);
+  if(confirm('Remover "'+d.nome+'" e todas as atividades?')){ S.dias=S.dias.filter(x=>x.id!==id); save(); renderAll(); }
+}
+function addAtv(diaId){
+  const d=S.dias.find(d=>d.id===diaId);
+  const txt=prompt('Atividade:'); if(!txt||!txt.trim())return;
+  const hora=prompt('Hora (ex.: 14:00):','')||'';
+  d.itens.push({id:uid(),hora:hora.trim(),txt:txt.trim()});
+  save(); renderAll();
+}
+function editAtv(diaId,id,campo){
+  const d=S.dias.find(d=>d.id===diaId);
+  const a=d.itens.find(a=>a.id===id);
+  const v=prompt(campo==='hora'?'Hora:':'Atividade:',a[campo]);
+  if(v!==null){ a[campo]=v.trim(); save(); renderAll(); }
+}
+function delAtv(diaId,id){
+  const d=S.dias.find(d=>d.id===diaId);
+  d.itens=d.itens.filter(a=>a.id!==id); save(); renderAll();
+}
+function renderRoteiro(){
+  const el=$('listaRoteiro');
+  if(!S.dias.length){ el.innerHTML='<div class="card"><div class="empty">Adicione os dias da viagem</div></div>'; return; }
+  el.innerHTML=S.dias.map(d=>`<div class="card" style="margin-bottom:12px">
+    <div class="dia-head">
+      <span onclick="editDia('${d.id}')">${esc(d.nome)}</span>
+      <span>
+        <button class="pill" onclick="addAtv('${d.id}')">+ atividade</button>
+        <button class="del" onclick="delDia('${d.id}')">×</button>
+      </span>
+    </div>
+    ${d.itens.map(a=>`<div class="row">
+      <span class="hora" onclick="editAtv('${d.id}','${a.id}','hora')">${esc(a.hora)||'--:--'}</span>
+      <div class="txt" onclick="editAtv('${d.id}','${a.id}','txt')">${esc(a.txt)}</div>
+      <button class="del" onclick="delAtv('${d.id}','${a.id}')">×</button>
+    </div>`).join('') || '<div class="empty">Sem atividades — toque em “+ atividade”</div>'}
+  </div>`).join('');
+}
+
+/* ===== checklist ===== */
+function addCheck(){
+  const i=$('inpCheck'); const t=i.value.trim(); if(!t)return;
+  S.check.push({id:uid(),txt:t,done:false});
+  i.value=''; save(); renderAll();
+}
+function toggleCheck(id){
+  const c=S.check.find(c=>c.id===id); c.done=!c.done; save(); renderAll();
+}
+function delCheckItem(id,ev){
+  ev.stopPropagation();
+  S.check=S.check.filter(c=>c.id!==id); save(); renderAll();
+}
+function renderCheck(){
+  const el=$('listaCheck');
+  const ordenado=[...S.check].sort((a,b)=>a.done-b.done);
+  el.innerHTML=ordenado.length?ordenado.map(c=>`<div class="row ${c.done?'done':''}" onclick="toggleCheck('${c.id}')">
+      <span class="pill ${c.done?'ok':''}" style="min-width:30px;text-align:center">${c.done?'✓':''}&nbsp;</span>
+      <div class="txt">${esc(c.txt)}</div>
+      <button class="del" onclick="delCheckItem('${c.id}',event)">×</button>
+    </div>`).join(''):'<div class="empty">Lista vazia</div>';
+}
+
+/* ===== backup ===== */
+function exportar(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='despedida-cabo-frio-backup.json';
+  a.click();
+}
+function importar(inp){
+  const f=inp.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d.config||!d.pessoas) throw 0;
+      S=d; save(); renderAll();
+      alert('Dados importados!');
+    }catch(e){ alert('Arquivo inválido.'); }
+  };
+  r.readAsText(f);
+  inp.value='';
+}
+function zerar(){
+  if(confirm('Apagar TUDO e voltar ao modelo inicial?') && confirm('Certeza? Não tem volta (a não ser que tenha exportado backup).')){
+    S=structuredClone(SEED); save(); renderAll();
+  }
+}
+
+/* ===== render geral ===== */
+function renderAll(){
+  renderHeader(); renderCountdown(); renderGalera(); renderGrana(); renderRoteiro(); renderCheck();
+  $('notas').value=S.notas||'';
+}
+renderAll();
+setInterval(renderCountdown,60000);
+</script>
+</body>
+</html>
